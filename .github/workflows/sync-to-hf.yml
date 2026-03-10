@@ -1,0 +1,24 @@
+name: Sync to HuggingFace
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          lfs: true
+
+      - name: Push to HuggingFace
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          git config --global user.email "ank.salesteam@gmail.com"
+          git config --global user.name "AnkTechSol CI"
+          git remote add hf https://AnkTechsol:${HF_TOKEN}@huggingface.co/spaces/anktechsol/indian-language-qa-assistant
+          git push hf main --force
